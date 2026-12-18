@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Track Complaint | CleanTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">COMPLAINT STATUS</span><h1>Track your complaint</h1><p>Enter the reference ID you received after submitting your report.</p></div>
+<form method="post" class="track-form">{% csrf_token %}<input name="reference_id" value="{{ reference_id|default:'' }}" placeholder="e.g. A1B2C3D4E5" required><button class="btn primary" type="submit">Search</button></form>
+{% if searched %}{% if complaint %}
+<div class="result-card"><div class="result-top"><div><span class="eyebrow">REFERENCE ID</span><h2>{{ complaint.reference_id }}</h2></div><span class="status status-{{ complaint.status|lower }}">{{ complaint.get_status_display }}</span></div>
+<div class="detail-grid"><div><small>Issue</small><b>{{ complaint.get_category_display }}</b></div><div><small>Location</small><b>{{ complaint.location_text }}</b></div><div><small>Submitted</small><b>{{ complaint.created_at|date:"d M Y, H:i" }}</b></div><div><small>Last updated</small><b>{{ complaint.updated_at|date:"d M Y, H:i" }}</b></div></div>
+{% if complaint.admin_note %}<p class="admin-note"><b>Update from staff:</b> {{ complaint.admin_note }}</p>{% endif %}
+<h3>Status history</h3><div class="history">{% for item in complaint.history.all %}<div class="history-item"><span></span><div><b>{{ item.get_status_display }}</b><small>{{ item.changed_at|date:"d M Y, H:i" }}{% if item.note %} · {{ item.note }}{% endif %}</small></div></div>{% empty %}<p>No status updates yet.</p>{% endfor %}</div>
+</div>
+{% else %}<div class="message error">No complaint was found with that reference ID. Check the ID and try again.</div>{% endif %}{% endif %}
+{% endblock %}

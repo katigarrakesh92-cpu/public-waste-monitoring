@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CleanTrack{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{% url 'home' %}"><span class="brand-icon">♻</span> CleanTrack</a>
+  <nav>
+    <a href="{% url 'home' %}">Home</a><a href="{% url 'report' %}">Report Issue</a><a href="{% url 'track' %}">Track Complaint</a>
+    {% if user.is_staff %}<a href="{% url 'dashboard' %}">Dashboard</a><form method="post" action="{% url 'logout' %}" class="nav-logout">{% csrf_token %}<button type="submit">Logout</button></form>
+    {% else %}<a href="{% url 'login' %}">Staff Login</a>{% endif %}
+  </nav>
+</header>
+<main class="container">
+  {% if messages %}{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer><div><b>CleanTrack</b><br>Community-focused public waste collection monitoring</div><span>VTU 2025 Scheme · Community Project</span></footer>
+<script src="{% static 'js/app.js' %}"></script>
+</body></html>

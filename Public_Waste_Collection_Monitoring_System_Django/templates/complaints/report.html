@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Report an Issue | CleanTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">CITIZEN REPORTING</span><h1>Report a waste issue</h1><p>Provide clear details so the responsible team can identify the location and issue.</p></div>
+<form method="post" enctype="multipart/form-data" class="form-card">{% csrf_token %}
+ {% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors }}</div>{% endif %}
+ <div class="field"><label for="{{ form.category.id_for_label }}">Issue category</label>{{ form.category }}{{ form.category.errors }}</div>
+ <div class="field"><label for="{{ form.description.id_for_label }}">Description</label>{{ form.description }}{{ form.description.errors }}</div>
+ <div class="field"><label for="{{ form.location_text.id_for_label }}">Location / landmark</label>{{ form.location_text }}{{ form.location_text.errors }}</div>
+ <div class="location-row"><button type="button" class="btn light small" id="get-location">◎ Use my current location</button><span id="location-message">Location is optional. Your browser will ask permission.</span></div>
+ {{ form.latitude }}{{ form.longitude }}
+ <div class="field"><label for="{{ form.photo.id_for_label }}">Photograph (optional, max 5 MB)</label>{{ form.photo }}{{ form.photo.errors }}</div>
+ <div class="field"><label for="{{ form.reporter_name.id_for_label }}">Your name (optional)</label>{{ form.reporter_name }}{{ form.reporter_name.errors }}</div>
+ <p class="privacy-note">Only share photos of the waste issue. Avoid including people, faces, vehicle number plates or private information.</p>
+ <button class="btn primary full" type="submit">Submit Complaint →</button>
+</form>
+{% endblock %}

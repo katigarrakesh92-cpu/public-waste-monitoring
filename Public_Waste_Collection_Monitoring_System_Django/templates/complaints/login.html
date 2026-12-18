@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Staff Login | CleanTrack{% endblock %}
+{% block content %}<div class="login-card"><span class="eyebrow">STAFF ACCESS</span><h1>Sign in</h1><p>Authorized municipal or project staff only.</p><form method="post">{% csrf_token %}{{ form.as_p }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="btn primary full">Sign in</button></form></div>{% endblock %}
